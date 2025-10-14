@@ -1,0 +1,142 @@
+body {
+    margin: 0;
+    background-color: rgb(4, 0, 66);
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+}
+
+h1 {
+    color: white;
+    text-align: center;
+    font-family: sans-serif;
+    font-size: 3rem;
+    margin-bottom: 30px;
+    
+}
+
+h2 {
+    color: white;
+    text-align: center;
+    font-family: sans-serif;
+    font-size: 2.3rem;
+    margin-bottom: 30px;
+}
+
+h3 {
+    margin: 0;
+}
+
+.main-container {
+    display: flex;
+    gap: 10px;
+}
+
+.words-outter-container {
+    width: 420px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+}
+
+.chars-group-container {
+    display: flex;
+    gap: 7px;
+    border-radius: 10px;
+}
+
+.char-container {
+    height: clamp(3rem, 10vw, 5rem);
+    width: clamp(3rem, 10vw, 5rem);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(2.5rem, 8vw, 4rem);;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 600;
+    color: white;
+    text-transform: capitalize;
+    background-color: rgba(181, 181, 181, 0.2);
+}
+
+.current-container .char-container{
+    outline: 6px solid rgb(68, 0, 255);
+    outline-offset: -6px;
+    background-color: transparent;
+}
+
+.normal-container {
+}
+.active{
+    position: relative;
+    overflow: hidden;
+}
+.active::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 12px;
+    background-color: rgb(68, 0, 255);
+    animation: activeAnimation 0.3s;
+}
+
+@keyframes activeAnimation {
+    from {
+        height: 0px;
+    }
+    to {
+        height: 12px;
+    }
+}
+
+.keys-controller-container {
+    position: absolute;
+    right: 0;
+    background-color: rgba(181, 181, 181, 0.2);
+    width: 300px; 
+    padding: 0 20px 40px 20px; 
+    border-radius: 20px;
+}
+
+.key-indicators-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.key-indicator {
+    width: 68px;
+    height: 60px;
+    padding-top: 8px;
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    background-color: rebeccapurple;
+    color: white;
+    font-family: sans-serif;
+    font-size: 2.3rem;
+    border-radius: 10px;
+}
+
+.word-exists {
+    background-color: rgb(1, 166, 188);
+    outline: none;
+}
+
+.word-correct {
+    background-color: rgb(1, 188, 1);
+    outline: none;
+}
+
+.word-tryed {
+    background-color: rgba(181, 181, 181, 0.1);
+}
